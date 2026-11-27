@@ -89,7 +89,9 @@ internal static class ToggleHdtv
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
-            Icon = SystemIcons.Application;
+            var windowIcon = LoadAppIcon(SystemInformation.IconSize);
+            var notificationIcon = LoadAppIcon(SystemInformation.SmallIconSize);
+            Icon = windowIcon;
 
             var layout = new TableLayoutPanel
             {
@@ -137,7 +139,7 @@ internal static class ToggleHdtv
                 exiting = true;
                 Close();
             });
-            trayIcon = new NotifyIcon { Icon = Icon, Text = Title, ContextMenuStrip = trayMenu, Visible = true };
+            trayIcon = new NotifyIcon { Icon = notificationIcon, Text = Title, ContextMenuStrip = trayMenu, Visible = true };
             trayIcon.DoubleClick += (sender, args) => ShowControls();
 
             // The desktop shortcut can reach this window even before it has been shown.
@@ -155,7 +157,15 @@ internal static class ToggleHdtv
                 refresh.Dispose();
                 trayIcon.Dispose();
                 trayMenu.Dispose();
+                notificationIcon.Dispose();
+                windowIcon.Dispose();
             };
+        }
+
+        private static Icon LoadAppIcon(Size size)
+        {
+            using (var stream = typeof(ToggleHdtv).Assembly.GetManifestResourceStream("SamsungHdtvIcon"))
+                return new Icon(stream, size);
         }
 
         protected override void SetVisibleCore(bool value)
