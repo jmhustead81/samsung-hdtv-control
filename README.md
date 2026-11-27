@@ -19,3 +19,5 @@ You can also open `shell:startup` from **Windows + R** and add a shortcut whose 
 Run `Build.ps1` from PowerShell on 64-bit Windows. It uses the Windows .NET Framework C# compiler and writes the executable to `dist`.
 
 The app checks the Windows display model IDs and connectors before changing the display layout. This build targets the Samsung HDTV (`SAM735C`, HDMI) and Samsung 24-inch monitor (`SAM7CB0`, DisplayPort). A different pair needs matching IDs in `ToggleHdtv.cs`.
+
+To regenerate the icon, run "python DrawIcon.py" with Pillow installed.
